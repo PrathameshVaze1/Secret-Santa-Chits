@@ -74,12 +74,9 @@ pub async fn shuffle_all() -> laravel::Result<()> {
             let temp_number = -(index as i32 + 1);
             let id = chit.id;
 
-            db::query!(
-                tx,
-                "UPDATE chits SET chit_number = {temp_number} WHERE id = {id}"
-            )
-            .update()
-            .await?;
+            db::query!(tx, "UPDATE chits SET chit_number = {temp_number} WHERE id = {id}")
+                .update()
+                .await?;
         }
 
         for (chit, &number) in chits.iter().zip(&numbers) {

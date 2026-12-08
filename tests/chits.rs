@@ -27,8 +27,7 @@ async fn home_page_seeds_27_folded_chits_with_unique_random_numbers(app: Applica
     assert_eq!(numbers, expected);
 
     let names: HashSet<String> = chits.into_iter().map(|chit| chit.name).collect();
-    let expected_names: HashSet<String> =
-        DEFAULT_PARTICIPANTS.iter().map(|name| (*name).to_string()).collect();
+    let expected_names: HashSet<String> = DEFAULT_PARTICIPANTS.iter().map(|name| (*name).to_string()).collect();
     assert_eq!(names, expected_names);
 }
 
